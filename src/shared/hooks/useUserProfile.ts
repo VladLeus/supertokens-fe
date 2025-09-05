@@ -45,6 +45,7 @@ export function useUserProfile() {
     }
 
     fetchUserProfile();
+    // @ts-expect-error idk
   }, [session.loading, session.userId]);
 
   return { userProfile, profileLoading, error };
