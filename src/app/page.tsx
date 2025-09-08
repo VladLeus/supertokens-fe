@@ -5,6 +5,7 @@ import { signOut } from 'supertokens-auth-react/recipe/session';
 import { useRouter } from 'next/navigation';
 import { useSessionContext } from 'supertokens-auth-react/recipe/session';
 import { useUserProfile } from '@/shared/hooks';
+import Link from 'next/link';
 
 /**
  * This component is rendered for logged-in users.
@@ -91,12 +92,28 @@ function HomePageContent() {
           </code>
         </div>
 
-        <button
-          onClick={onLogout}
-          className="mt-6 rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 font-medium h-10 px-5"
-        >
-          Logout
-        </button>
+        <div className="mt-6 flex gap-4">
+          <Link
+            href="/my-posts"
+            className="rounded-full bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center justify-center font-medium h-10 px-5"
+          >
+            My Posts
+          </Link>
+          {userProfile?.roles?.includes('Admin') && (
+            <Link
+              href="/posts"
+              className="rounded-full bg-red-600 hover:bg-red-700 text-white transition-colors flex items-center justify-center font-medium h-10 px-5"
+            >
+              View All Posts
+            </Link>
+          )}
+          <button
+            onClick={onLogout}
+            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 font-medium h-10 px-5"
+          >
+            Logout
+          </button>
+        </div>
       </main>
     </div>
   );
